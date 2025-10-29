@@ -80,7 +80,7 @@ const AppointmentsPage = () => {
   };
 
   return (
-    <Container maxWidth={false}>
+    <Box>
       <AppBar
         position="sticky"
         color="background.default"
@@ -137,7 +137,6 @@ const AppointmentsPage = () => {
       <Box
         sx={{
           mt: 2,
-          px: { xs: 2, md: 4 },
           pb: 6,
           display: "flex",
           flexDirection: "column",
@@ -207,7 +206,7 @@ const AppointmentsPage = () => {
           ))
         )}
 
-        <Box sx={{ textAlign: "center" }}>
+        <Box sx={{ textAlign: "center", mt: 4 }}>
           <RoundedButton
             onClick={() => navigate("/appointments/schedule")}
             startIcon={<AddCircleOutlineIcon />}
@@ -219,7 +218,7 @@ const AppointmentsPage = () => {
           </RoundedButton>
         </Box>
       </Box>
-    </Container>
+    </Box>
   );
 };
 

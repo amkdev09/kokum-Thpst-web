@@ -55,11 +55,11 @@ const AppLayout = (props) => {
         sx={{
           flexGrow: 1,
           p: 2,
-          mt: 9,
+          mt: 10,
           mx: 1,
           bgcolor: "background.default",
           borderRadius: 2,
-          height: "calc(100vh - 74px)",
+          height: "calc(100vh - 90px)",
           overflowY: "auto",
         }}
       >

@@ -8,7 +8,6 @@ import React, {
 } from "react";
 import {
   AppBar,
-  Toolbar,
   Typography,
   Tabs,
   Tab,
@@ -21,31 +20,23 @@ import {
   Divider,
   Chip,
   Stack,
-  TextField,
-  InputAdornment,
   Skeleton,
   CircularProgress,
   Alert,
   capitalize,
 } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { FONT_SIZE } from "../../constant/lookUpConstant";
+import { formatDate } from "../../utils/helper";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
-import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
-import SendIcon from "@mui/icons-material/Send";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import suggestionService from "../../services/suggestions";
 import RenderFormattedText from "../../components/aiResponse";
-import SemiBoldText from "../../components/typography/semiBoldText";
 import RegularText from "../../components/typography/regularText";
-import { FONT_SIZE } from "../../constant/lookUpConstant";
 import SuggestionDetails from "../../components/suggestionDetails";
-import NormalInput from "../../components/input/normalInput";
-import { useNavigate } from "react-router-dom";
 import DateTimePicker from "../../components/input/dateTimePicker";
-import { formatDate } from "../../utils/helper";
+import SemiBoldText from "../../components/typography/semiBoldText";
 
 const PAGE_SIZE = 10;
 
@@ -166,7 +157,7 @@ export default function SuggestionsListPage() {
           patientAge: item?.childProfile?.age,
           patientGender: item?.childProfile?.gender?.charAt(0),
           caretakerName: item?.caretaker?.name,
-          sentAt: formatDate(item?.sentAt),
+          selectedDate: formatDate(selectedDate),
         },
       },
       replace: false,
@@ -197,7 +188,7 @@ export default function SuggestionsListPage() {
   );
 
   return (
-    <Container maxWidth={false}>
+    <Box>
       <AppBar
         position="sticky"
         elevation={0}
@@ -259,13 +250,16 @@ export default function SuggestionsListPage() {
         )}
 
         {!loading && suggestions.length === 0 && (
-          <Card
-            variant="outlined"
-            sx={{ p: 3, textAlign: "center", borderRadius: 2 }}
-          >
-            <SemiBoldText>No suggestions found</SemiBoldText>
-            <RegularText>Try switching tabs or check back later</RegularText>
-          </Card>
+          <Box sx={{ textAlign: "center", py: 6 }}>
+            <Typography
+              sx={{ fontFamily: "semibold", color: "#0A0A0A", mb: 0.5 }}
+            >
+              No suggestions found
+            </Typography>
+            <Typography sx={{ fontFamily: "regular", color: "#667085" }}>
+              Try switching tabs or check back later
+            </Typography>
+          </Box>
         )}
 
         {loading && renderSkeleton()}
@@ -414,6 +408,6 @@ export default function SuggestionsListPage() {
           type={activeTab}
         />
       </Container>
-    </Container>
+    </Box>
   );
 }

@@ -12,7 +12,6 @@ import {
   ListItemButton,
   Divider,
   IconButton,
-  Paper,
   TextField,
   CircularProgress,
   Snackbar,
@@ -21,15 +20,15 @@ import {
   Grid,
   Card,
 } from "@mui/material";
+import { createSosSocket } from "../../utils/socket";
+import { FilterAltOutlined } from "@mui/icons-material";
+import { FONT_SIZE } from "../../constant/lookUpConstant";
 import SendIcon from "@mui/icons-material/Send";
 import DoneAllIcon from "@mui/icons-material/DoneAll";
-import { createSosSocket } from "../../utils/socket";
 import useAuth from "../../hooks/useAuth";
 import sosChatService from "../../services/sosChatService";
-import { FilterAltOutlined } from "@mui/icons-material";
 import SemiBoldText from "../../components/typography/semiBoldText";
 import RegularText from "../../components/typography/regularText";
-import { FONT_SIZE } from "../../constant/lookUpConstant";
 import NormalButton from "../../components/button/normalButton";
 
 const COLORS = {
@@ -505,14 +504,7 @@ export default function SosPatients() {
   const currentMsgs = useMemo(() => messages, [messages]);
 
   return (
-    <Box
-      sx={{
-        height: "100%",
-        bgcolor: COLORS.pageBg,
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
+    <>
       <Grid container>
         <Grid
           size={{ xs: 12, md: 3 }}
@@ -522,7 +514,7 @@ export default function SosPatients() {
             display: "flex",
             flexDirection: "column",
             borderTopLeftRadius: 8,
-            height: { xs: "calc(100vh - 80px)", md: "calc(100vh - 90px)" },
+            height: "calc(100vh - 120px)",
           }}
         >
           <Box
@@ -603,7 +595,7 @@ export default function SosPatients() {
           {toast.msg}
         </Alert>
       </Snackbar>
-    </Box>
+    </>
   );
 }
 
@@ -691,7 +683,7 @@ function PatientList({ users, selectedUser, onSelect }) {
                   width: 48,
                   height: 48,
                   borderRadius: "50%",
-                  bgcolor: COLORS.avatarBg,
+                  bgcolor: "primary.hlt_light",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -701,9 +693,8 @@ function PatientList({ users, selectedUser, onSelect }) {
               >
                 <SemiBoldText
                   sx={{
-                    fontSize: 18,
-                    fontWeight: 600,
-                    color: COLORS.avatarText,
+                    fontSize: FONT_SIZE.TITLE,
+                    color: "primary.hlt_main",
                   }}
                 >
                   {String(displayName).charAt(0).toUpperCase()}
@@ -737,7 +728,7 @@ function PatientList({ users, selectedUser, onSelect }) {
                       maxWidth: "240px",
                     }}
                   >
-                    {preview}
+                    {preview || "No messages"}
                   </RegularText>
                   {unread > 0 && (
                     <Box
@@ -869,7 +860,7 @@ function ChatPane({
       sx={{
         display: "flex",
         flexDirection: "column",
-        height: "calc(100vh - 90px)",
+        height: "calc(100vh - 120px)",
       }}
     >
       <Box
@@ -892,8 +883,6 @@ function ChatPane({
         sx={{
           flex: 1,
           px: 1.5,
-          pt: 1.5,
-          pb: 10,
           overflowY: "auto",
           background: "transparent",
         }}
@@ -923,7 +912,6 @@ function ChatPane({
             bottom: 0,
             bgcolor: "transparent",
             px: 1,
-            pb: 1,
           }}
         >
           <Card
@@ -932,11 +920,9 @@ function ChatPane({
               bgcolor: "#fff",
               display: "flex",
               alignItems: "center",
-              gap: 1,
               px: 1.25,
               borderRadius: RADIUS.input,
               border: `1px solid ${COLORS.inputBorder}`,
-              mx: 0.5,
             }}
           >
             <TextField

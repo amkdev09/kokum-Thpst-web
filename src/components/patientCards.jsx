@@ -10,6 +10,8 @@ import {
   alpha,
   Modal,
   Paper,
+  useTheme,
+  useMediaQuery,
 } from "@mui/material";
 import BarIcon from "../assets/svg/barIcon.svg";
 import DiagnosisIcon from "../assets/svg/diagnosis.svg";
@@ -21,12 +23,23 @@ import RegularText from "./typography/regularText";
 import SemiBoldText from "./typography/semiBoldText";
 import RoundedButton from "./button/roundedButton";
 import { ChartColors } from "../constant/appColors";
+import { FONT_SIZE } from "../constant/lookUpConstant";
 
-const PatientCard = ({ patient }) => {
+const PatientCard = ({ patient, index }) => {
   const navigate = useNavigate();
   const { setPatient } = usePatient();
 
-  const [expand, setExpand] = useState(false);
+  const theme = useTheme();
+  const isMdUp = useMediaQuery(theme.breakpoints.up("md"));
+  const isSmUp = useMediaQuery(theme.breakpoints.up("sm"));
+
+  let cardsPerRow = 1;
+  if (isMdUp) cardsPerRow = 3;
+  else if (isSmUp) cardsPerRow = 2;
+
+  const isInFirstRow = index < cardsPerRow;
+
+  const [expand, setExpand] = useState(isInFirstRow);
   const [diagnosisModalVisible, setDiagnosisModalVisible] = useState(false);
   const [diagnosisContent, setDiagnosisContent] = useState({
     text: "",
@@ -157,7 +170,7 @@ const PatientCard = ({ patient }) => {
         }}
       />
 
-      <RegularText color="primary.success">
+      <RegularText color="primary.hlt_main">
         {therapyType || "No Diagnosis"}
       </RegularText>
       <Collapse in={expand} timeout="auto" unmountOnExit>
@@ -228,23 +241,47 @@ const PatientCard = ({ patient }) => {
             Explore More
           </RoundedButton>
           <Button
-            sx={{ p: 0, display: "flex", flexDirection: "column", gap: 1 }}
+            sx={{
+              p: 0,
+              display: "flex",
+              flexDirection: "column",
+              color: "primary.black",
+              fontFamily: "regular",
+              fontSize: "0.8rem",
+              textTransform: "none",
+              lineHeight: 1.2,
+            }}
             onClick={() => openDiagnosisModal(diagnosisReport || {})}
           >
-            <img src={DiagnosisIcon} alt="diagnosisIcon" />
-            <Typography fontSize={10} fontFamily={"regular"}>
-              Diagnosis <br /> Report
-            </Typography>
+            <img
+              src={DiagnosisIcon}
+              width={"36em"}
+              height={"36em"}
+              alt="diagnosisIcon"
+            />
+            Diagnosis <br /> Report
           </Button>
           <Button
-            sx={{ p: 0, display: "flex", flexDirection: "column", gap: 1 }}
+            sx={{
+              p: 0,
+              display: "flex",
+              flexDirection: "column",
+              color: "primary.black",
+              fontFamily: "regular",
+              fontSize: "0.8rem",
+              textTransform: "none",
+              lineHeight: 1.2,
+            }}
             onClick={() => navigate(`/reports/?id=${caretakerId}`)}
           >
-            <img src={ProgressReportIcon} alt="progressIcon" />
-            <Typography fontSize={10} fontFamily={"regular"}>
-              Progress <br />
-              Report
-            </Typography>
+            <img
+              src={ProgressReportIcon}
+              width={"36em"}
+              height={"36em"}
+              alt="progressIcon"
+            />
+            Progress <br />
+            Report
           </Button>
         </Box>
       </Collapse>

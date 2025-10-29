@@ -528,7 +528,7 @@ const PatientDetails = () => {
               <SemiBoldText>Next Appointment</SemiBoldText>
               <Button
                 sx={{
-                  backgroundColor: "secondary.white",
+                  backgroundColor: "primary.label",
                   borderRadius: 2,
                   marginLeft: 2,
                   display: "flex",
@@ -536,7 +536,7 @@ const PatientDetails = () => {
                   justifyContent: "center",
                   px: 0,
                   py: 0,
-                  color: "primary.black",
+                  color: "secondary.white",
                   boxShadow: 1,
                 }}
               >

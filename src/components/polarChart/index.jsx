@@ -11,9 +11,11 @@ import { ChartColors } from "../../constant/appColors";
 
 ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
+// ✅ FIXED VERSION
 const OuterLabelPlugin = {
   id: "outerLabelPlugin",
-  afterDatasetsDraw(chart, _args, opts) {
+  beforeDatasetsDraw(chart, _args, opts) {
+    // 👈 changed from afterDatasetsDraw
     const { ctx, chartArea, scales } = chart;
     const meta = chart.getDatasetMeta(0);
     if (!meta?.data) return;
@@ -58,10 +60,7 @@ const OuterLabelPlugin = {
 
       const label = labels[i] ?? "";
       const value = values[i] ?? 0;
-
-      // Wrap text intelligently (by words, not chars)
       const lines = wrapLabel(label, 10);
-      // Add percentage as last line
       lines.push(`${value}%`);
 
       const lineHeight = opts.lineHeight || 13;
@@ -80,10 +79,10 @@ const OuterLabelPlugin = {
   },
 };
 
-// Plugin to draw black borders
+// ✅ Also move border drawing earlier
 const BlackBorderPlugin = {
   id: "blackBorderPlugin",
-  afterDraw(chart, _args, opts) {
+  beforeDatasetsDraw(chart, _args, opts) {
     const { ctx, chartArea, scales } = chart;
     const meta = chart.getDatasetMeta(0);
     if (!meta?.data) return;
@@ -172,9 +171,23 @@ export default function PolarChart({ values }) {
         legend: { display: false },
         tooltip: {
           enabled: true,
+          backgroundColor: "#fff", // white background
+          titleColor: "#000", // black title text
+          bodyColor: "#000", // black body text
+          borderColor: "#000", // optional border
+          borderWidth: 0.8,
+          titleFont: {
+            family: "semibold", // custom font family for title
+            size: 12,
+          },
+          bodyFont: {
+            family: "regular", // custom font family for body
+            size: 11,
+          },
           callbacks: {
             label: (ctx) => `${LABELS[ctx.dataIndex]}: ${ctx.formattedValue}%`,
           },
+          padding: 8,
         },
         outerLabelPlugin: {
           offset: 18,
@@ -182,7 +195,6 @@ export default function PolarChart({ values }) {
           color: "#000",
           fontFamily: "regular",
         },
-        blackBorderPlugin: { color: "#000", lineWidth: 1.2 },
       },
       animation: { duration: 600 },
       hover: { mode: null },

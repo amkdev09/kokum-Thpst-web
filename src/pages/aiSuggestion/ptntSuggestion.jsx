@@ -15,6 +15,8 @@ import {
   TextField,
   CircularProgress,
   Popover,
+  CardHeader,
+  Skeleton,
 } from "@mui/material";
 import { LuFilter } from "react-icons/lu";
 import { LocalizationProvider, DatePicker } from "@mui/x-date-pickers";
@@ -45,15 +47,15 @@ export default function AISuggestionsListPage() {
   const { patient } = usePatient();
 
   const patientData = routeState?.patient || patient;
-  
 
   const caretakerId = patientData?.caretakerId;
 
   const [commentDrafts, setCommentDrafts] = useState({});
   const [activeTab, setActiveTab] = useState("daily");
+
   const [selectedDate, setSelectedDate] = useState(() => {
-    const sentAt = patientData?.sentAt;
-    return sentAt && dayjs(sentAt).isValid() ? dayjs(sentAt) : dayjs();
+    const sentAt = patientData?.selectedDate;
+    return sentAt ? dayjs(sentAt) : dayjs();
   });
 
   const [filter, setFilter] = useState("");
@@ -85,12 +87,7 @@ export default function AISuggestionsListPage() {
   const sentinelRef = useRef(null);
 
   // Fetch
-  const fetchSuggestions = async (
-    page = 1,
-    dateVal,
-    filter = filter
-  ) => {
-    console.log('dateVal: ', dateVal);
+  const fetchSuggestions = async (page = 1, dateVal, filter = filter) => {
     try {
       if (page === 1) setLoading(true);
       else setLoadingMore(true);
@@ -332,11 +329,18 @@ export default function AISuggestionsListPage() {
 
         <Container maxWidth="md" sx={{ py: 3 }}>
           {loading ? (
-            <Stack alignItems="center" sx={{ py: 4 }}>
-              <CircularProgress color="primary" />
-              <Typography sx={{ mt: 1, color: "#022E8A", fontSize: 16 }}>
-                Loading suggestions...
-              </Typography>
+            <Stack sx={{ py: 4 }}>
+              <Card elevation={0} variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardHeader
+                  title={<Skeleton variant="text" width="40%" />}
+                  subheader={<Skeleton variant="text" width="25%" />}
+                />
+                <CardContent>
+                  <Skeleton variant="text" width="90%" />
+                  <Skeleton variant="text" width="80%" />
+                  <Skeleton variant="text" width="70%" />
+                </CardContent>
+              </Card>
             </Stack>
           ) : suggestions.length === 0 ? (
             <Box sx={{ textAlign: "center", py: 6 }}>
@@ -377,19 +381,19 @@ export default function AISuggestionsListPage() {
                       {item?.requestMessage?.content && (
                         <Box
                           sx={{
-                            borderColor: "#022E8A",
+                            borderColor: "primary.hlt_main",
                             borderWidth: 1,
                             borderStyle: "solid",
                             p: 1.25,
                             borderRadius: 1.25,
-                            bgcolor: "#E6ECF8",
+                            bgcolor: "primary.hlt_light",
                             mb: 1,
                           }}
                         >
                           <Typography
                             sx={{
                               fontSize: 12,
-                              color: "#022E8A",
+                              color: "primary.hlt_main",
                               fontWeight: 700,
                               mb: 0.5,
                             }}
@@ -447,7 +451,12 @@ export default function AISuggestionsListPage() {
                                 }))
                               }
                             />
-                            <Stack direction="row" spacing={1.25} mt={1} width="100%">
+                            <Stack
+                              direction="row"
+                              spacing={1.25}
+                              mt={1}
+                              width="100%"
+                            >
                               <Button
                                 fullWidth
                                 variant="outlined"

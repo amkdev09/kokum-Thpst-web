@@ -205,7 +205,7 @@ const ReportsPage = () => {
   const tableData = useMemo(() => requests, [requests]);
 
   return (
-    <Box sx={{ p: { xs: 2, md: 4 } }}>
+    <Box>
       <Grid container spacing={2} alignItems="center">
         <Grid size={{ xs: 12, md: 3 }}>
           <SemiBoldText>Patient Name</SemiBoldText>

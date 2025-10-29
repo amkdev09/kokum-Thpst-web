@@ -9,13 +9,11 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
-import dayjs from "dayjs";
 import SemiBoldText from "./typography/semiBoldText";
 import RegularText from "./typography/regularText";
+import { formatToDateAndTime } from "../utils/helper";
 
 const capitalize = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
-const formatToDateAndTime = (date) =>
-  date ? dayjs(date).format("MMM D, YYYY • h:mm A") : "N/A";
 
 const SuggestionDetails = ({ open, close, data, type }) => {
   const isSmall = useMediaQuery("(max-width:600px)");

@@ -98,6 +98,9 @@ const DateTimePicker = ({ value, onChange, type = "date" }) => {
                 fontSize: FONT_SIZE.BODY,
                 padding: "0.8rem !important",
               },
+              "& .MuiButtonBase-root": {
+                color: "primary.icon",
+              },
             },
           },
           popper: {

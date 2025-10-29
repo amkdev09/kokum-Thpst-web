@@ -36,7 +36,7 @@ const PatientProfile = () => {
   }, [searchedPatient]);
 
   return (
-    <Box sx={{ p: 2 }}>
+    <Box>
       <Grid container spacing={3}>
         {loading ? (
           <>
@@ -69,7 +69,7 @@ const PatientProfile = () => {
           patientList.map((patient, i) => (
             <Grid key={i} size={{ xs: 12, sm: 6, md: 4 }}>
               <Box sx={{ width: 450, maxWidth: "100%" }}>
-                <PatientCard patient={patient} />
+                <PatientCard patient={patient} index={i} />
               </Box>
             </Grid>
           ))

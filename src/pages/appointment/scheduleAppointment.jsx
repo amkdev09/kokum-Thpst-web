@@ -174,7 +174,7 @@ export default function AppointmentSchedulePage() {
         </Alert>
       )}
 
-      <Card variant="outlined" sx={{ borderRadius: 2, mt: 4 }}>
+      <Card variant="outlined" sx={{ borderRadius: 2 }}>
         <CardContent>
           {loading ? (
             <Stack spacing={2}>

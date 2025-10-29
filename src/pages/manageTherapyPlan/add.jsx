@@ -500,7 +500,7 @@ export default function TherapyPlanPage() {
         </Stack>
         {/* Actions */}
         <Box>
-          <Grid container spacing={2} sx={{ my: 2, maxWidth: 700, mx: "auto" }}>
+          <Grid container spacing={2} sx={{ mt: 4, maxWidth: 700, mx: "auto" }}>
             <Grid size={{ xs: 12, md: 6 }}>
               <RoundedButton
                 onClick={handleCancel}
@@ -510,6 +510,7 @@ export default function TherapyPlanPage() {
                   borderColor: "#00000018",
                   bgcolor: "#fff",
                   color: "#000",
+                  boxShadow: 1,
                 }}
                 disabled={submitting}
               >
@@ -522,6 +523,9 @@ export default function TherapyPlanPage() {
                 fullWidth
                 disabled={submitting}
                 startIcon={submitting ? <CircularProgress size={16} /> : null}
+                sx={{
+                  boxShadow: 1,
+                }}
               >
                 {submitting ? "Saving..." : "Save"}
               </RoundedButton>

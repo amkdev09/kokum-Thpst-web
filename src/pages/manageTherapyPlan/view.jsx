@@ -2,9 +2,6 @@
 import React, { useEffect, useState, useCallback } from "react";
 import {
   AppBar,
-  Toolbar,
-  IconButton,
-  Typography,
   Container,
   Box,
   Stack,
@@ -14,7 +11,6 @@ import {
   Paper,
 } from "@mui/material";
 import AddTaskIcon from "@mui/icons-material/PlaylistAdd";
-import HistoryIcon from "@mui/icons-material/History";
 import usePatient from "../../hooks/usePatient";
 import patientService from "../../services/patientService";
 import ChildDetailCard from "../../components/childDetailCard";
@@ -23,7 +19,7 @@ import SemiBoldText from "../../components/typography/semiBoldText";
 import RegularText from "../../components/typography/regularText";
 import { AttachFile, Download } from "@mui/icons-material";
 import { formatLocal12Hour } from "../../utils/helper";
-import { SPACING } from "../../constant/lookUpConstant";
+import { FONT_SIZE, SPACING } from "../../constant/lookUpConstant";
 
 const formatLongDate = (iso) =>
   iso
@@ -113,14 +109,27 @@ export default function TherapyPlanViewPage() {
           sx={{
             p: 2.5,
             textAlign: "center",
+            mt: 4
           }}
         >
-          <SemiBoldText>No last therapy plan found</SemiBoldText>
+          <RegularText>No last therapy plan found</RegularText>
           <Button
             variant="text"
             onClick={() => navigate("/therapyPlans/last")}
-            startIcon={<AddTaskIcon sx={{ color: "#032E8A" }} />}
-            sx={{ color: "#000", fontWeight: 500 }}
+            startIcon={
+              <AddTaskIcon
+                sx={{
+                  color: "primary.icon",
+                }}
+              />
+            }
+            sx={{
+              color: "#000",
+              fontFamily: "semibold ",
+              fontSize: FONT_SIZE.TITLE,
+              textTransform: "none",
+              mt: 1,
+            }}
           >
             Add New Therapy Plan
           </Button>

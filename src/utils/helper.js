@@ -1,3 +1,7 @@
+import dayjs from "dayjs";
+import localizedFormat from "dayjs/plugin/localizedFormat";
+import utc from "dayjs/plugin/utc";
+
 const today = (type = "YYYY-MM-DD") => {
   const now = new Date();
 
@@ -60,61 +64,36 @@ const today = (type = "YYYY-MM-DD") => {
   }
 };
 
+dayjs.extend(localizedFormat);
+dayjs.extend(utc);
+
+// ✅ Format as local 12-hour time (e.g., 3:25 PM)
 const formatLocal12Hour = (time) => {
-  const date = time instanceof Date ? time : new Date(time);
-
-  if (isNaN(date.getTime())) {
-    return "";
-  }
-
-  const dates = date.toLocaleTimeString([], {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  });
-
-  return dates;
+  const date = dayjs(time);
+  if (!date.isValid()) return "";
+  return date.local().format("h:mm A");
 };
 
+// ✅ Format as local date (e.g., Tue, 28 Oct 2025)
 const formatLocalDate = (isoDate) => {
-  const d = new Date(isoDate);
-  return d.toLocaleDateString([], {
-    weekday: "short",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+  const date = dayjs(isoDate);
+  if (!date.isValid()) return "";
+  return date.local().format("ddd, DD MMM YYYY");
 };
 
+// ✅ Format as date and time (e.g., Tue, 28 Oct 2025, 03:25 PM)
 const formatToDateAndTime = (time) => {
-  const date = time instanceof Date ? time : new Date(time);
-
-  if (isNaN(date.getTime())) {
-    return "";
-  }
-
-  return date.toLocaleString([], {
-    weekday: "short",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-  });
+  const date = dayjs(time);
+  if (!date.isValid()) return "";
+  return date.local().format("ddd, DD MMM YYYY, hh:mm A");
 };
 
-function formatDate(isoString, format = "YYYY-MM-DD") {
-  const date = new Date(isoString);
-
-  const map = {
-    DD: String(date.getUTCDate()).padStart(2, "0"),
-    MM: String(date.getUTCMonth() + 1).padStart(2, "0"),
-    YYYY: date.getUTCFullYear(),
-  };
-
-  return format.replace(/DD|MM|YYYY/g, (match) => map[match]);
-}
+// ✅ Flexible formatter (default "YYYY-MM-DD")
+const formatDate = (isoString, format = "YYYY-MM-DD") => {
+  const date = dayjs(isoString);
+  if (!date.isValid()) return "";
+  return date.local().format(format);
+};
 
 export {
   today,
